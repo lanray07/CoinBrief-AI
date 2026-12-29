@@ -52,9 +52,10 @@ if __name__=="__main__":
             code=codes.get(lang,lang)
             if set(data.get(code,{}))!=set(keys):
                 data[code]=generate(lang,job.result())
-    rows=[r.split("|") for r in Path("Scripts/terms.tsv").read_text(encoding="utf8").splitlines()]
-    for code,*values in rows:
-        data[code].update(dict(zip(rows[0][1:],values,strict=True)))
+    for source in ["terms","source-copy"]:
+        rows=[r.split("|") for r in Path(f"Scripts/{source}.tsv").read_text(encoding="utf8").splitlines()]
+        for code,*values in rows:
+            data[code].update(dict(zip(rows[0][1:],values,strict=True)))
     data["tr"].update(dict(Official="Resmî",Risk="Risk",Website="Web sitesi",Classification="Sınıflandırma",Developing="Gelişiyor",Exchange="Borsa",High="Yüksek",Market="Piyasa",Reports="Raporlar",Standard="Standart",Trust="Güven"))
     data["ko"].update(dict(Edition="발행판",Figure="인물"))
     data["zh-Hant"].update({"Briefing unavailable":"無法載入簡報","Cautious":"謹慎","Live, chosen sources":"自選即時來源"})

@@ -30,8 +30,11 @@ struct OpenBriefingIntent: AppIntent {
         self.edition = edition
     }
 
+    @MainActor
     func perform() async throws -> some IntentResult {
-        .result()
+        UserDefaults.standard.set(edition.rawValue, forKey: "requestedEdition")
+        UserDefaults.standard.set("briefing", forKey: "readerTab")
+        return .result()
     }
 }
 
@@ -40,8 +43,10 @@ struct OpenSourcesIntent: AppIntent {
     static let description = IntentDescription("Open the evidence source library.")
     static let openAppWhenRun = true
 
+    @MainActor
     func perform() async throws -> some IntentResult {
-        .result()
+        UserDefaults.standard.set("sources", forKey: "readerTab")
+        return .result()
     }
 }
 

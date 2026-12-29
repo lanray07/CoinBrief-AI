@@ -3,6 +3,22 @@ import StoreKitTest
 @testable import CoinBriefAI
 
 final class ReleaseTests: XCTestCase {
+    @MainActor
+    func testShortcutRouting() async throws {
+        let defaults = UserDefaults.standard
+        let tab = defaults.string(forKey: "readerTab")
+        let edition = defaults.string(forKey: "requestedEdition")
+        defer {
+            defaults.set(tab, forKey: "readerTab")
+            defaults.set(edition, forKey: "requestedEdition")
+        }
+        _ = try await OpenSourcesIntent().perform()
+        XCTAssertEqual(defaults.string(forKey: "readerTab"), "sources")
+        _ = try await OpenBriefingIntent(edition: .evening).perform()
+        XCTAssertEqual(defaults.string(forKey: "readerTab"), "briefing")
+        XCTAssertEqual(defaults.string(forKey: "requestedEdition"), "evening")
+    }
+
     func testLanguageSelectionAndCoverage() {
         XCTAssertEqual(LocalCopy.resolve(["zh-TW"]), "zh-Hant")
         XCTAssertEqual(LocalCopy.resolve(["zh-CN"]), "zh-Hans")

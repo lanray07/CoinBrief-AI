@@ -50,6 +50,7 @@ final class BriefingViewModel: ObservableObject {
 }
 
 struct BriefingView: View {
+    @AppStorage("requestedEdition") private var edition: BriefingEdition = .morning
     @Environment(\.appDependencies) private var dependencies
     @StateObject private var viewModel = BriefingViewModel()
 
@@ -59,7 +60,7 @@ struct BriefingView: View {
                 VStack(alignment: .leading, spacing: 18) {
                     BriefingHeaderView(
                         selectedMode: $viewModel.selectedMode,
-                        edition: $viewModel.edition,
+                        edition: $edition,
                         availableModes: viewModel.availableModes,
                         onRefresh: { Task { await viewModel.load(force: true) } }
                     )
@@ -76,6 +77,7 @@ struct BriefingView: View {
                 StoryDetailView(story: story)
             }
             .task {
+                viewModel.edition = edition
                 viewModel.configure(
                     newsService: dependencies.newsService,
                     subscriptionService: dependencies.subscriptionService
@@ -85,7 +87,8 @@ struct BriefingView: View {
             .onChange(of: viewModel.selectedMode) { _, _ in
                 Task { await viewModel.load(force: true) }
             }
-            .onChange(of: viewModel.edition) { _, _ in
+            .onChange(of: edition) { _, value in
+                viewModel.edition = value
                 Task { await viewModel.load(force: true) }
             }
             .refreshable {

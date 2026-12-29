@@ -26,7 +26,7 @@ struct RootView: View {
 }
 
 struct AppShellView: View {
-    @State private var selectedTab: AppTab = .briefing
+    @AppStorage("readerTab") private var selectedTab: AppTab = .briefing
 
     var body: some View {
         TabView(selection: $selectedTab) {
