@@ -1,0 +1,27 @@
+name: Store screens
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: macos-26
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [iPhone, iPad]
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Capture live screens
+        run: |
+          id=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | test("^${{ matrix.device }}.*(Pro Max|13-inch)"))][0].udid')
+          xcodebuild test -project CoinBriefAI.xcodeproj -scheme CoinBriefAI -destination "platform=iOS Simulator,id=$id" -parallel-testing-enabled NO -only-testing:CoinBriefAIUITests/CoinBriefAIUITests/testStoreScreens -resultBundlePath Screens.xcresult CODE_SIGNING_ALLOWED=NO
+      - if: always()
+        run: xcrun xcresulttool export attachments --path Screens.xcresult --output-path captures
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: store-${{ matrix.device }}
+          path: captures
