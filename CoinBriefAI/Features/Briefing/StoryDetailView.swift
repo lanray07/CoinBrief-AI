@@ -45,7 +45,7 @@ struct StoryDetailView: View {
                         VStack(alignment: .leading, spacing: 10) {
                             ForEach(story.updates) { update in
                                 VStack(alignment: .leading, spacing: 4) {
-                                    Text(update.changedAt.formatted(date: .abbreviated, time: .shortened))
+                                    Text(update.changedAt.formatted(.dateTime.year().month().day().hour().minute().locale(LocalCopy.locale)))
                                         .font(.caption.weight(.semibold))
                                         .foregroundStyle(.secondary)
                                     Text(update.summary)
@@ -82,7 +82,7 @@ struct StoryDetailView: View {
                 StoryDetailSection(title: L("Evidence record"), systemImage: "doc.text.magnifyingglass") {
                     VStack(alignment: .leading, spacing: 10) {
                         EvidenceMetric(label: L("Publisher"), value: story.sources.first?.publisher ?? L("Unavailable"))
-                        EvidenceMetric(label: L("Published"), value: story.publishedAt.formatted(date: .abbreviated, time: .shortened))
+                        EvidenceMetric(label: L("Published"), value: story.publishedAt.formatted(.dateTime.year().month().day().hour().minute().locale(LocalCopy.locale)))
                         EvidenceMetric(label: L("Classification"), value: story.category.label)
                         EvidenceMetric(label: L("Verification"), value: story.verificationStatus.label)
                     }

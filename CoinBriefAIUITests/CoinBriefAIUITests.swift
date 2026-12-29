@@ -17,6 +17,30 @@ final class CoinBriefAIUITests: XCTestCase {
     }
 
     @MainActor
+    func testLocalizedScreens() throws {
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "Translations", withExtension: "json"))
+        let catalog = try JSONDecoder().decode([String: [String: String]].self, from: Data(contentsOf: url))
+        let app = XCUIApplication()
+        for code in catalog.keys.sorted() {
+            let strings = try XCTUnwrap(catalog[code])
+            app.launchArguments = ["-hasCompletedOnboarding", "YES", "-interfaceLanguage", code]
+            app.launch()
+            let tab = app.buttons[try XCTUnwrap(strings["Sources"])].firstMatch
+            XCTAssertTrue(tab.waitForExistence(timeout: 25), code)
+            tab.tap()
+            let heading = app.staticTexts[try XCTUnwrap(strings["Evidence sources"])]
+            XCTAssertTrue(heading.waitForExistence(timeout: 15), code)
+            XCTAssertTrue(app.staticTexts["Ethereum Foundation"].firstMatch.waitForExistence(timeout: 10), code)
+            XCTAssertTrue(app.frame.contains(heading.frame), code)
+            let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+            attachment.name = code + "-Sources"
+            attachment.lifetime = .keepAlways
+            add(attachment)
+            app.terminate()
+        }
+    }
+
+    @MainActor
     func testStoreScreens() throws {
         let app = XCUIApplication()
         app.launchArguments = ["-hasCompletedOnboarding", "YES"]

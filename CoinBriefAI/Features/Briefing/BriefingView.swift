@@ -120,7 +120,7 @@ private struct BriefingHeaderView: View {
                     Text(L("Your 5-Minute Brief"))
                         .font(.largeTitle.weight(.bold))
                         .fixedSize(horizontal: false, vertical: true)
-                    Text(Date.now.formatted(date: .abbreviated, time: .shortened))
+                    Text(Date.now.formatted(.dateTime.year().month().day().hour().minute().locale(LocalCopy.locale)))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }

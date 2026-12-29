@@ -21,7 +21,7 @@ jobs:
       - name: Capture live screens
         run: |
           id=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | test("^${{ matrix.device }}.*(Pro Max|13-inch)"))][0].udid')
-          xcodebuild test -project CoinBriefAI.xcodeproj -scheme CoinBriefAI -destination "platform=iOS Simulator,id=$id" -parallel-testing-enabled NO -only-testing:CoinBriefAIUITests/CoinBriefAIUITests/testStoreScreens -resultBundlePath Screens.xcresult CODE_SIGNING_ALLOWED=NO
+          xcodebuild test -project CoinBriefAI.xcodeproj -scheme CoinBriefAI -destination "platform=iOS Simulator,id=$id" -parallel-testing-enabled NO -only-testing:CoinBriefAIUITests/CoinBriefAIUITests/testLocalizedScreens -resultBundlePath Screens.xcresult CODE_SIGNING_ALLOWED=NO
       - if: always()
         run: xcrun xcresulttool export attachments --path Screens.xcresult --output-path captures
       - if: always()

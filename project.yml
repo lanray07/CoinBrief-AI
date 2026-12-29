@@ -44,5 +44,7 @@ targets:
     platform: iOS
     sources:
       - CoinBriefAIUITests
+      - path: CoinBriefAI/Resources/Translations.json
+        buildPhase: resources
     dependencies:
       - target: CoinBriefAI

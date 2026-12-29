@@ -20,11 +20,12 @@ jobs:
           sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
           xcodebuild -version
 
-      - name: Install XcodeGen
-        run: brew install xcodegen
-
       - name: Generate project
-        run: xcodegen generate
+        run: |
+          curl -fsSL https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip -o "$RUNNER_TEMP/xcodegen.zip"
+          echo "85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP/gen"
+          "$(find "$RUNNER_TEMP/gen" -type f -name xcodegen -print -quit)" generate
 
       - name: Select simulator
         run: |
@@ -48,5 +49,6 @@ jobs:
             -project CoinBriefAI.xcodeproj \
             -scheme CoinBriefAI \
             -parallel-testing-enabled NO \
+            -skip-testing:CoinBriefAIUITests/CoinBriefAIUITests/testLocalizedScreens \
             -destination "platform=iOS Simulator,id=$SIMULATOR_ID" \
             CODE_SIGNING_ALLOWED=NO

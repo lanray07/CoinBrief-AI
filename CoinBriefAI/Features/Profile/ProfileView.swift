@@ -96,7 +96,7 @@ private struct SubscriptionSummary: View {
                     .foregroundStyle(entitlement.isActive ? CoinBriefTheme.mint : CoinBriefTheme.secondaryText)
                 Spacer()
                 if let renewalDate = entitlement.renewalDate {
-                    Text(renewalDate.formatted(date: .abbreviated, time: .omitted))
+                    Text(renewalDate.formatted(.dateTime.year().month().day().locale(LocalCopy.locale)))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
