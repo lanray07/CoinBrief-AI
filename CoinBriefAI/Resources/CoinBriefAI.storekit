@@ -27,7 +27,7 @@
           "displayPrice" : "4.99",
           "familyShareable" : true,
           "groupNumber" : 1,
-          "id" : "com.coinbriefai.pro.monthly",
+          "internalID" : "1000000001",
           "introductoryOffer" : null,
           "localizations" : [
             {
@@ -48,7 +48,7 @@
           "displayPrice" : "39.99",
           "familyShareable" : true,
           "groupNumber" : 2,
-          "id" : "com.coinbriefai.pro.annual",
+          "internalID" : "1000000002",
           "introductoryOffer" : null,
           "localizations" : [
             {

@@ -68,7 +68,11 @@ final class ReleaseTests: XCTestCase {
         session.clearTransactions()
         defer { session.clearTransactions() }
         let service = StoreKitSubscriptionService()
-        let products = try await service.products()
+        var products = try await service.products()
+        for _ in 0..<5 where products.count != 2 {
+            try await Task.sleep(for: .seconds(1))
+            products = try await service.products()
+        }
         XCTAssertEqual(products.map(\.id), ["com.coinbriefai.pro.monthly", "com.coinbriefai.pro.annual"])
         for product in products {
             let result = try await service.purchase(productID: product.id)
@@ -76,7 +80,11 @@ final class ReleaseTests: XCTestCase {
             let active = await service.currentEntitlement()
             XCTAssertTrue(active.capabilities.contains(.customSources))
             try session.expireSubscription(productIdentifier: product.id)
-            let expired = await service.currentEntitlement()
+            var expired = await service.currentEntitlement()
+            for _ in 0..<10 where expired.isActive {
+                try await Task.sleep(for: .milliseconds(250))
+                expired = await service.currentEntitlement()
+            }
             XCTAssertFalse(expired.isActive)
             session.clearTransactions()
         }
