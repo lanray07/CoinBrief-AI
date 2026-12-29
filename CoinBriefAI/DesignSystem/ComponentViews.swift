@@ -10,7 +10,7 @@ struct StatusBadge: View {
             .padding(.horizontal, 8)
             .padding(.vertical, 5)
             .background(status.tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
-            .accessibilityLabel("Verification status: \(status.label)")
+            .accessibilityLabel(L("Verification") + ": \(status.label)")
     }
 }
 
@@ -55,7 +55,7 @@ struct SentimentBadge: View {
             .padding(.horizontal, 8)
             .padding(.vertical, 5)
             .background(sentiment.tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
-            .accessibilityLabel("Sentiment: \(sentiment.label)")
+            .accessibilityLabel(L("Sentiment") + ": \(sentiment.label)")
     }
 }
 
@@ -136,7 +136,7 @@ struct LoadingSkeletonView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(CoinBriefTheme.surface, in: RoundedRectangle(cornerRadius: 8))
                 .redacted(reason: .placeholder)
-                .accessibilityLabel("Loading briefing story")
+                .accessibilityLabel(L("Loading briefing story"))
             }
         }
     }

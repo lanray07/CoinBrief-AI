@@ -109,7 +109,7 @@ struct SourcesView: View {
                 .padding(16)
             }
             .background(CoinBriefTheme.background)
-            .navigationTitle("Sources")
+            .navigationTitle(L("Sources"))
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
@@ -117,7 +117,7 @@ struct SourcesView: View {
                     } label: {
                         Image(systemName: "plus")
                     }
-                    .accessibilityLabel("Add RSS source")
+                    .accessibilityLabel(L("Add RSS source"))
                 }
             }
             .sheet(item: $presentedSheet, onDismiss: {
@@ -159,12 +159,12 @@ private struct SourceLibraryHeader: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Evidence sources")
+            Text(L("Evidence sources"))
                 .font(.title2.weight(.bold))
-            Text("\(enabledCount) of \(totalCount) sources enabled")
+            Text(L("Enabled") + " · " + enabledCount.formatted() + "/" + totalCount.formatted())
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
-            Text("Briefings are assembled from the feeds you control. Every item keeps its publisher, timestamp, and original URL.")
+            Text(L("Briefings are assembled from the feeds you control. Every item keeps its publisher, timestamp, and original URL."))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -196,7 +196,7 @@ private struct SourceLibraryRow: View {
 
                 Spacer()
 
-                Toggle("Enabled", isOn: Binding(
+                Toggle(L("Enabled"), isOn: Binding(
                     get: { source.isEnabled },
                     set: onEnabledChanged
                 ))
@@ -211,18 +211,18 @@ private struct SourceLibraryRow: View {
             HStack(spacing: 14) {
                 if let websiteURL = source.websiteURL {
                     Link(destination: websiteURL) {
-                        Label("Website", systemImage: "safari")
+                        Label(L("Website"), systemImage: "safari")
                     }
                 }
                 Link(destination: source.feedURL) {
-                    Label("Feed", systemImage: "dot.radiowaves.left.and.right")
+                    Label(L("Feed"), systemImage: "dot.radiowaves.left.and.right")
                 }
                 Spacer()
                 if let onRemove {
                     Button(role: .destructive, action: onRemove) {
                         Image(systemName: "trash")
                     }
-                    .accessibilityLabel("Remove \(source.title)")
+                    .accessibilityLabel(L("Remove") + ": \(source.title)")
                 }
             }
             .font(.caption.weight(.semibold))
@@ -242,21 +242,21 @@ private struct AddSourceView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("RSS or Atom URL") {
+                Section(L("RSS or Atom URL")) {
                     TextField("https://example.com/feed.xml", text: $urlText)
                         .textInputAutocapitalization(.never)
                         .keyboardType(.URL)
                         .autocorrectionDisabled()
                 }
             }
-            .navigationTitle("Add Source")
+            .navigationTitle(L("Add Source"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+                    Button(L("Cancel")) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Add") {
+                    Button(L("Add")) {
                         Task {
                             if await onAdd(urlText) { dismiss() }
                         }

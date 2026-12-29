@@ -11,11 +11,11 @@ enum NotificationReason: String, Codable, CaseIterable, Identifiable, Hashable, 
 
     var label: String {
         switch self {
-        case .morningBrief: "Morning brief"
-        case .eveningBrief: "Evening brief"
-        case .sourceUpdate: "Source update"
-        case .securityAlert: "Security alerts"
-        case .narrativeShift: "Narrative shifts"
+        case .morningBrief: L("Morning brief")
+        case .eveningBrief: L("Evening brief")
+        case .sourceUpdate: L("Source update")
+        case .securityAlert: L("Security alerts")
+        case .narrativeShift: L("Narrative shifts")
         }
     }
 }

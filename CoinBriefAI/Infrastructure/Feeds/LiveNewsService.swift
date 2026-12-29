@@ -29,11 +29,11 @@ actor LiveNewsService: NewsService {
 
         return Briefing(
             id: "briefing-\(edition.rawValue)-\(Int(Date.now.timeIntervalSince1970 / 900))",
-            title: "Source Desk",
+            title: L("Source Desk"),
             edition: edition,
             generatedAt: .now,
             readTimeMinutes: max(2, min(12, selected.reduce(0) { $0 + $1.readingMinutes } / 3)),
-            marketPulse: "\(selected.count) current reports from \(sourceCount) enabled sources. Each brief preserves its original link and publication time for verification.",
+            marketPulse: L("Reports") + " · " + selected.count.formatted() + "   /   " + L("Sources") + " · " + sourceCount.formatted(),
             sections: makeSections(from: selected)
         )
     }
@@ -135,22 +135,22 @@ actor LiveNewsService: NewsService {
         [
             BriefingSection(
                 id: "public-record",
-                title: "Public Record",
-                subtitle: "Regulatory and institutional updates from primary sources.",
+                title: L("Public Record"),
+                subtitle: L("Regulatory and institutional updates from primary sources."),
                 systemImage: "building.columns",
                 stories: stories.filter { $0.sources.first?.license == .publicRecord }
             ),
             BriefingSection(
                 id: "protocol",
-                title: "Protocol And Security",
-                subtitle: "Technical updates with direct links to the publishing organization.",
+                title: L("Protocol And Security"),
+                subtitle: L("Technical updates with direct links to the publishing organization."),
                 systemImage: "checkmark.shield",
                 stories: stories.filter { $0.category == .infrastructure || $0.category == .security }
             ),
             BriefingSection(
                 id: "research",
-                title: "Research Queue",
-                subtitle: "The remaining newest reports across your enabled source library.",
+                title: L("Research Queue"),
+                subtitle: L("The remaining newest reports across your enabled source library."),
                 systemImage: "doc.text.magnifyingglass",
                 stories: stories.filter { story in
                     story.sources.first?.license != .publicRecord
@@ -171,9 +171,9 @@ actor LiveNewsService: NewsService {
         case .research, .custom: .syndicated
         }
         let cleanedSummary = item.summary.isEmpty
-            ? "Open the original report to review the publisher's full update."
+            ? L("Open the original report to review the publisher's full update.")
             : String(item.summary.prefix(600))
-        let domain = item.link.host ?? source.feedURL.host ?? "Source"
+        let domain = item.link.host ?? source.feedURL.host ?? L("Source")
         let attribution = SourceAttribution(
             id: "\(source.id)|\(item.id)",
             title: item.title,
@@ -189,7 +189,7 @@ actor LiveNewsService: NewsService {
             id: stableIdentifier("\(source.id)|\(item.id)"),
             headline: item.title,
             summary: cleanedSummary,
-            context: "This brief is derived from the feed excerpt published by \(source.title). CoinBrief preserves the original link, publisher, and timestamp so you can inspect the complete source before drawing conclusions.",
+            context: source.title + " · " + L("Open the original report to verify the excerpt and publication date."),
             category: category,
             importance: importance(for: combined, sourceKind: source.kind),
             sentiment: sentiment(for: combined),
@@ -265,9 +265,9 @@ enum LiveNewsError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .noEnabledSources: "Enable at least one source in the Source Library."
-        case .sourcesUnavailable: "No source could be reached and no cached reports are available."
-        case .storyNotFound: "The requested report is no longer available."
+        case .noEnabledSources: L("Enable at least one source in the Source Library.")
+        case .sourcesUnavailable: L("No source could be reached and no cached reports are available.")
+        case .storyNotFound: L("The requested report is no longer available.")
         }
     }
 }

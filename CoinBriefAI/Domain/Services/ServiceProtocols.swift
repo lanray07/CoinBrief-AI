@@ -18,10 +18,10 @@ enum StorySort: String, CaseIterable, Identifiable, Hashable, Sendable {
 
     var label: String {
         switch self {
-        case .recent: "Recent"
-        case .importance: "Importance"
-        case .tagged: "Tagged"
-        case .sourceCount: "Sources"
+        case .recent: L("Recent")
+        case .importance: L("Importance")
+        case .tagged: L("Tagged")
+        case .sourceCount: L("Sources")
         }
     }
 }

@@ -10,10 +10,10 @@ enum FeedSourceKind: String, Codable, CaseIterable, Identifiable, Hashable, Send
 
     var label: String {
         switch self {
-        case .official: "Official"
-        case .publicRecord: "Public record"
-        case .research: "Research"
-        case .custom: "Custom"
+        case .official: L("Official")
+        case .publicRecord: L("Public record")
+        case .research: L("Research")
+        case .custom: L("Custom")
         }
     }
 

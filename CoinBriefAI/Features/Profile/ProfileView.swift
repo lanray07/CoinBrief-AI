@@ -30,15 +30,17 @@ struct ProfileView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     ProfileHeader(entitlement: viewModel.entitlement)
+                    LanguageMenu()
+                    LanguageMenu(voice: true)
 
                     SubscriptionSummary(entitlement: viewModel.entitlement)
 
                     VStack(spacing: 10) {
-                        SettingsLinkRow(title: "CoinBrief AI Pro", subtitle: "Manage subscription and restore purchases.", systemImage: "sparkles", destination: PaywallView())
-                        SettingsLinkRow(title: "Source Library", subtitle: "Manage first-party, public-record, and custom feeds.", systemImage: "link", destination: SourcesView())
-                        SettingsLinkRow(title: "Trust Centre", subtitle: "Source policy, evidence labels, and automation limits.", systemImage: "checkmark.seal", destination: TrustCentreView())
-                        SettingsLinkRow(title: "Notifications", subtitle: "Quiet hours, reasons, and frequency caps.", systemImage: "bell", destination: NotificationSettingsView())
-                        SettingsLinkRow(title: "Legal and Safety", subtitle: "Research-only terms and disclaimer.", systemImage: "doc.text", destination: LegalDisclosureView())
+                        SettingsLinkRow(title: "CoinBrief AI Pro", subtitle: L("Manage subscription and restore purchases."), systemImage: "sparkles", destination: PaywallView())
+                        SettingsLinkRow(title: L("Source Library"), subtitle: L("Manage first-party, public-record, and custom feeds."), systemImage: "link", destination: SourcesView())
+                        SettingsLinkRow(title: L("Trust Centre"), subtitle: L("Source policy, evidence labels, and automation limits."), systemImage: "checkmark.seal", destination: TrustCentreView())
+                        SettingsLinkRow(title: L("Notifications"), subtitle: L("Quiet hours, reasons, and frequency caps."), systemImage: "bell", destination: NotificationSettingsView())
+                        SettingsLinkRow(title: L("Legal and Safety"), subtitle: L("Research-only terms and disclaimer."), systemImage: "doc.text", destination: LegalDisclosureView())
                     }
 
                     AccountPrivacyPanel()
@@ -46,7 +48,7 @@ struct ProfileView: View {
                 .padding(16)
             }
             .background(CoinBriefTheme.background)
-            .navigationTitle("Profile")
+            .navigationTitle(L("Profile"))
             .task {
                 viewModel.configure(subscriptionService: dependencies.subscriptionService)
                 await viewModel.load()
@@ -73,7 +75,7 @@ private struct ProfileHeader: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text("CoinBrief AI")
                     .font(.title2.weight(.bold))
-                Text("\(entitlement.tier.label) plan")
+                Text(entitlement.tier.label)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -89,7 +91,7 @@ private struct SubscriptionSummary: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Label(entitlement.isActive ? "Pro active" : "Free tier", systemImage: entitlement.isActive ? "checkmark.circle.fill" : "circle")
+                Label(entitlement.isActive ? L("Pro active") : L("Free tier"), systemImage: entitlement.isActive ? "checkmark.circle.fill" : "circle")
                     .font(.headline)
                     .foregroundStyle(entitlement.isActive ? CoinBriefTheme.mint : CoinBriefTheme.secondaryText)
                 Spacer()
@@ -100,7 +102,7 @@ private struct SubscriptionSummary: View {
                 }
             }
 
-            Text(entitlement.isActive ? "Custom sources, Deep Dive mode, and the expanded source desk are available." : "Free includes the built-in evidence sources, standard briefings, search, and saved research.")
+            Text(entitlement.isActive ? L("Custom sources, Deep Dive mode, and the expanded source desk are available.") : L("Free includes the built-in evidence sources, standard briefings, search, and saved research."))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -148,11 +150,11 @@ private struct SettingsLinkRow<Destination: View>: View {
 private struct AccountPrivacyPanel: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            SectionHeader(title: "Account And Privacy", subtitle: "User control points for launch readiness.", systemImage: "person.badge.shield.checkmark")
+            SectionHeader(title: L("Account And Privacy"), subtitle: L("User control points for launch readiness."), systemImage: "person.badge.shield.checkmark")
 
-            Label("Export or delete saved data", systemImage: "square.and.arrow.down")
-            Label("Manage enabled evidence sources", systemImage: "slider.horizontal.3")
-            Label("No advertising or tracking identifiers", systemImage: "hand.raised")
+            Label(L("Export or delete saved data"), systemImage: "square.and.arrow.down")
+            Label(L("Manage enabled evidence sources"), systemImage: "slider.horizontal.3")
+            Label(L("No advertising or tracking identifiers"), systemImage: "hand.raised")
         }
         .font(.subheadline)
         .padding(16)
@@ -164,24 +166,24 @@ struct LegalDisclosureView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Legal And Safety")
+                Text(L("Legal And Safety"))
                     .font(.largeTitle.weight(.bold))
 
-                Text("CoinBrief AI provides news, education, and research only. It is not financial, investment, legal, tax, accounting, trading, brokerage, custody, exchange, lending, or staking advice.")
+                Text(L("CoinBrief AI provides news, education, and research only. It is not financial, investment, legal, tax, accounting, trading, brokerage, custody, exchange, lending, or staking advice."))
                     .font(.body)
                     .fixedSize(horizontal: false, vertical: true)
 
-                Text("Cryptoassets are volatile and risky. Review original sources and consult qualified professionals before making financial decisions.")
+                Text(L("Cryptoassets are volatile and risky. Review original sources and consult qualified professionals before making financial decisions."))
                     .font(.body)
                     .fixedSize(horizontal: false, vertical: true)
 
-                Link("Standard Apple EULA", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
+                Link(L("Standard Apple EULA"), destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
                     .font(.headline)
             }
             .padding(16)
         }
         .background(CoinBriefTheme.background)
-        .navigationTitle("Legal")
+        .navigationTitle(L("Legal"))
         .navigationBarTitleDisplayMode(.inline)
     }
 }

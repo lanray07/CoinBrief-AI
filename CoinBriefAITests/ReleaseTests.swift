@@ -1,0 +1,55 @@
+import XCTest
+import StoreKitTest
+@testable import CoinBriefAI
+
+final class ReleaseTests: XCTestCase {
+    func testLanguageSelectionAndCoverage() {
+        XCTAssertEqual(LocalCopy.resolve(["zh-TW"]), "zh-Hant")
+        XCTAssertEqual(LocalCopy.resolve(["zh-CN"]), "zh-Hans")
+        XCTAssertEqual(LocalCopy.resolve(["pt-PT"]), "pt-BR")
+        XCTAssertEqual(LocalCopy.resolve(["fi", "ar-EG"]), "ar")
+        XCTAssertEqual(LocalCopy.resolve(["fi"]), "en")
+        let keys = Set(LocalCopy.table["en", default: [:]].keys)
+        XCTAssertGreaterThan(keys.count, 200)
+        for code in LocalCopy.languages {
+            let translations = LocalCopy.table[code, default: [:]]
+            XCTAssertEqual(Set(translations.keys), keys, code)
+            XCTAssertFalse(translations.values.contains(where: { $0.isEmpty }), code)
+        }
+    }
+
+    @MainActor
+    func testVoiceSelection() {
+        XCTAssertEqual(ArticleReader.language(for: "Hello", override: "ja"), "ja")
+        XCTAssertEqual(ArticleReader.language(for: "This is a detailed report about the latest developments in computer science.", override: ""), "en")
+        let reader = ArticleReader()
+        XCTAssertFalse(reader.start("", id: UUID(), language: "en"))
+        reader.stop()
+        XCTAssertNil(reader.active)
+    }
+
+    func testLocalStoreSubscriptions() async throws {
+        let session = try SKTestSession(configurationFileNamed: "CoinBriefAI")
+        session.resetToDefaultState()
+        session.disableDialogs = true
+        session.clearTransactions()
+        defer { session.clearTransactions() }
+        let service = StoreKitSubscriptionService()
+        let products = try await service.products()
+        XCTAssertEqual(products.map(\.id), ["com.coinbriefai.pro.monthly", "com.coinbriefai.pro.annual"])
+        for product in products {
+            let result = try await service.purchase(productID: product.id)
+            XCTAssertTrue(result.isActive)
+            let active = await service.currentEntitlement()
+            XCTAssertTrue(active.capabilities.contains(.customSources))
+            try session.expireSubscription(productIdentifier: product.id)
+            let expired = await service.currentEntitlement()
+            XCTAssertFalse(expired.isActive)
+            session.clearTransactions()
+        }
+        do {
+            _ = try await service.purchase(productID: "unknown")
+            XCTFail("Unexpected product accepted")
+        } catch SubscriptionError.productUnavailable {}
+    }
+}

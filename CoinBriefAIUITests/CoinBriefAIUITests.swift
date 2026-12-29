@@ -28,7 +28,7 @@ final class CoinBriefAIUITests: XCTestCase {
             add(attachment)
         }
         XCTAssertTrue(app.navigationBars["Briefing"].waitForExistence(timeout: 15))
-        let loaded = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'min read'")).firstMatch
+        let loaded = app.staticTexts["briefDuration"]
         if loaded.waitForExistence(timeout: 40) { capture("Briefing") }
         let sources = app.buttons["Sources"].firstMatch
         XCTAssertTrue(sources.waitForExistence(timeout: 10))

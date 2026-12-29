@@ -14,14 +14,14 @@ enum AssetKind: String, Codable, CaseIterable, Identifiable, Hashable, Sendable 
 
     var label: String {
         switch self {
-        case .coin: "Coin"
-        case .network: "Network"
-        case .protocolTopic: "Protocol"
-        case .exchange: "Exchange"
-        case .company: "Company"
-        case .publicFigure: "Figure"
-        case .sector: "Sector"
-        case .regulation: "Regulation"
+        case .coin: L("Coin")
+        case .network: L("Network")
+        case .protocolTopic: L("Protocol")
+        case .exchange: L("Exchange")
+        case .company: L("Company")
+        case .publicFigure: L("Figure")
+        case .sector: L("Sector")
+        case .regulation: L("Regulation")
         }
     }
 }

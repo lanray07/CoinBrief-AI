@@ -24,9 +24,9 @@ final class NotificationSettingsViewModel: ObservableObject {
 
         do {
             let granted = try await notificationService.requestAuthorization()
-            authorizationMessage = granted ? "Notifications allowed." : "Notifications were not allowed."
+            authorizationMessage = granted ? L("Notifications allowed.") : L("Notifications were not allowed.")
         } catch {
-            authorizationMessage = "Notification permission failed."
+            authorizationMessage = L("Notification permission failed.")
         }
     }
 
@@ -52,7 +52,7 @@ final class NotificationSettingsViewModel: ObservableObject {
             }
             await load()
         } catch {
-            authorizationMessage = "Could not update notification settings."
+            authorizationMessage = L("Could not update notification settings.")
         }
     }
 }
@@ -65,15 +65,15 @@ struct NotificationSettingsView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 SectionHeader(
-                    title: "Notifications",
-                    subtitle: "Every notification includes a reason and respects quiet hours.",
+                    title: L("Notifications"),
+                    subtitle: L("Every notification includes a reason and respects quiet hours."),
                     systemImage: "bell"
                 )
 
                 Button {
                     Task { await viewModel.requestPermission() }
                 } label: {
-                    Label("Allow Notifications", systemImage: "bell.badge")
+                    Label(L("Allow Notifications"), systemImage: "bell.badge")
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
@@ -96,7 +96,7 @@ struct NotificationSettingsView: View {
             .padding(16)
         }
         .background(CoinBriefTheme.background)
-        .navigationTitle("Notifications")
+        .navigationTitle(L("Notifications"))
         .navigationBarTitleDisplayMode(.inline)
         .task {
             viewModel.configure(notificationService: dependencies.notificationService)
@@ -116,18 +116,18 @@ private struct NotificationRuleRow: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(rule.reason.label)
                         .font(.headline)
-                    Text("Reason sent: \(rule.reason.label)")
+                    Text(L("Reason") + ": \(rule.reason.label)")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
             }
 
             Stepper(value: Binding(get: { rule.frequencyCapPerDay }, set: onFrequency), in: 1...8) {
-                Text("Daily cap: \(rule.frequencyCapPerDay)")
+                Text(L("Daily limit") + ": \(rule.frequencyCapPerDay)")
                     .font(.subheadline)
             }
 
-            Text("Quiet hours: \(rule.quietHoursStart):00 to \(rule.quietHoursEnd):00")
+            Text(L("Quiet hours") + " · " + LocalCopy.hour(rule.quietHoursStart) + " - " + LocalCopy.hour(rule.quietHoursEnd))
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }

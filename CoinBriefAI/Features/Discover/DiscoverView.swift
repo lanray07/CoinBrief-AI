@@ -32,7 +32,7 @@ final class DiscoverViewModel: ObservableObject {
             let filter = StorySearchFilter(category: selectedCategory, assetSymbol: nil, sort: sort)
             results = try await newsService.searchStories(query: query, filter: filter)
         } catch {
-            errorMessage = "Search is unavailable right now."
+            errorMessage = L("Search is unavailable right now.")
         }
 
         isLoading = false
@@ -71,11 +71,11 @@ struct DiscoverView: View {
                     if viewModel.isLoading && viewModel.results.isEmpty {
                         LoadingSkeletonView()
                     } else if let errorMessage = viewModel.errorMessage {
-                        EmptyStateView(title: "Search unavailable", message: errorMessage, systemImage: "magnifyingglass")
+                        EmptyStateView(title: L("Search unavailable"), message: errorMessage, systemImage: "magnifyingglass")
                     } else if viewModel.results.isEmpty {
                         EmptyStateView(
-                            title: "No stories found",
-                            message: "Try a broader term, another category, or a followed asset.",
+                            title: L("No stories found"),
+                            message: L("Try a broader term, another category, or a followed asset."),
                             systemImage: "doc.text.magnifyingglass"
                         )
                     } else {
@@ -90,8 +90,8 @@ struct DiscoverView: View {
                 .padding(16)
             }
             .background(CoinBriefTheme.background)
-            .navigationTitle("Discover")
-            .searchable(text: $viewModel.query, prompt: "Search assets, topics, sources")
+            .navigationTitle(L("Discover"))
+            .searchable(text: $viewModel.query, prompt: L("Search assets, topics, sources"))
             .onSubmit(of: .search) {
                 viewModel.commitRecentSearch()
             }
@@ -115,7 +115,7 @@ private struct DiscoverFilterBar: View {
         VStack(alignment: .leading, spacing: 12) {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
-                    categoryButton(title: "All", systemImage: "square.grid.2x2", isSelected: selectedCategory == nil) {
+                    categoryButton(title: L("All"), systemImage: "square.grid.2x2", isSelected: selectedCategory == nil) {
                         selectedCategory = nil
                     }
 
@@ -128,12 +128,12 @@ private struct DiscoverFilterBar: View {
             }
             .scrollClipDisabled()
 
-            Picker("Sort", selection: $sort) {
+            Picker(L("Sort"), selection: $sort) {
                 ForEach(StorySort.allCases) { sort in
                     Text(sort.label).tag(sort)
                 }
             }
-            .pickerStyle(.segmented)
+            .pickerStyle(.menu)
         }
     }
 
@@ -160,7 +160,7 @@ private struct RecentSearchesView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            SectionHeader(title: "Recent Searches", subtitle: "Quickly return to active research threads.", systemImage: "clock.arrow.circlepath")
+            SectionHeader(title: L("Recent Searches"), subtitle: L("Quickly return to active research threads."), systemImage: "clock.arrow.circlepath")
 
             FlowLayout(items: searches) { search in
                 Button {

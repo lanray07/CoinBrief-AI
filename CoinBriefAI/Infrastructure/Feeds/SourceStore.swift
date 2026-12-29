@@ -95,10 +95,10 @@ enum SourceLibraryError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .invalidURL: "Enter a complete HTTPS feed URL."
-        case .duplicate: "That source is already in your library."
-        case .notFound: "The source could not be found."
-        case .builtInSource: "Built-in sources can be disabled but not removed."
+        case .invalidURL: L("Enter a complete HTTPS feed URL.")
+        case .duplicate: L("That source is already in your library.")
+        case .notFound: L("The source could not be found.")
+        case .builtInSource: L("Built-in sources can be disabled but not removed.")
         }
     }
 }

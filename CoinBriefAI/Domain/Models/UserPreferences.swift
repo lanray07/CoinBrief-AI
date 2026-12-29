@@ -9,9 +9,9 @@ enum SummaryMode: String, Codable, CaseIterable, Identifiable, Hashable, Sendabl
 
     var label: String {
         switch self {
-        case .quickScan: "Quick Scan"
-        case .standard: "Standard"
-        case .deepDive: "Deep Dive"
+        case .quickScan: L("Quick Scan")
+        case .standard: L("Standard")
+        case .deepDive: L("Deep Dive")
         }
     }
 }
@@ -24,8 +24,8 @@ enum ExperienceLevel: String, Codable, CaseIterable, Identifiable, Hashable, Sen
 
     var label: String {
         switch self {
-        case .beginner: "Beginner"
-        case .experienced: "Experienced"
+        case .beginner: L("Beginner")
+        case .experienced: L("Experienced")
         }
     }
 }

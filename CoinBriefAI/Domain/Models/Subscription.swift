@@ -6,7 +6,7 @@ enum SubscriptionTier: String, Codable, Hashable, Sendable {
 
     var label: String {
         switch self {
-        case .free: "Free"
+        case .free: L("Free")
         case .pro: "Pro"
         }
     }
@@ -21,9 +21,9 @@ enum ProCapability: String, Codable, CaseIterable, Identifiable, Hashable, Senda
 
     var label: String {
         switch self {
-        case .customSources: "Add custom RSS and Atom sources"
-        case .deepDive: "Deep Dive brief mode"
-        case .extendedSourceDesk: "Expanded source desk and research queue"
+        case .customSources: L("Add custom RSS and Atom sources")
+        case .deepDive: L("Deep Dive brief mode")
+        case .extendedSourceDesk: L("Expanded source desk and research queue")
         }
     }
 }

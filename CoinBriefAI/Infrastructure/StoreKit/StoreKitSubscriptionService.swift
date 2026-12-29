@@ -25,7 +25,7 @@ final class StoreKitSubscriptionService: SubscriptionServicing {
                 id: product.id,
                 displayName: product.displayName,
                 displayPrice: product.displayPrice,
-                period: product.subscription?.subscriptionPeriod.unit.displayName ?? "Subscription",
+                period: product.subscription?.subscriptionPeriod.unit.displayName ?? L("Subscription"),
                 isFamilyShareable: product.isFamilyShareable
             )
         }
@@ -90,11 +90,11 @@ final class StoreKitSubscriptionService: SubscriptionServicing {
 private extension Product.SubscriptionPeriod.Unit {
     var displayName: String {
         switch self {
-        case .day: "Daily"
-        case .week: "Weekly"
-        case .month: "Monthly"
-        case .year: "Annual"
-        @unknown default: "Subscription"
+        case .day: L("Daily")
+        case .week: L("Weekly")
+        case .month: L("Monthly")
+        case .year: L("Annual")
+        @unknown default: L("Subscription")
         }
     }
 }

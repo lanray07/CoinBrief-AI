@@ -44,18 +44,18 @@ struct StoryCardView: View {
             Divider()
 
             HStack(spacing: 12) {
-                Label("\(story.sourceCount) source\(story.sourceCount == 1 ? "" : "s")", systemImage: "link")
-                Label("\(story.readingMinutes) min", systemImage: "clock")
+                Label(L("Sources") + " · " + story.sourceCount.formatted(), systemImage: "link")
+                Label(story.readingMinutes.formatted() + " " + L("min"), systemImage: "clock")
                 Spacer()
                 if !story.assetTags.isEmpty {
                     Image(systemName: "star.fill")
                         .foregroundStyle(CoinBriefTheme.amber)
-                        .accessibilityLabel("Automatically tagged")
+                        .accessibilityLabel(L("Automatically tagged"))
                 }
                 if let url = story.primaryURL {
                     ShareLink(item: url) {
                         Image(systemName: "square.and.arrow.up")
-                            .accessibilityLabel("Share story source")
+                            .accessibilityLabel(L("Share story source"))
                     }
                 }
             }
@@ -65,7 +65,7 @@ struct StoryCardView: View {
         .padding(16)
         .coinCard()
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(story.headline). \(story.summary). \(story.verificationStatus.label). \(story.sourceCount) sources.")
+        .accessibilityLabel("\(story.headline). \(story.summary). \(story.verificationStatus.label). \(L("Sources")): \(story.sourceCount).")
     }
 }
 

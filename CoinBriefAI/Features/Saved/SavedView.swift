@@ -10,7 +10,7 @@ struct SavedView: View {
     }
 
     private var collections: [String] {
-        ["All", "Policy", "Security", "DeFi", "Offline"]
+        ["All", "Regulation", "Security", "DeFi", "Offline"]
     }
 
     private var filteredSnapshots: [SavedStorySnapshot] {
@@ -26,22 +26,22 @@ struct SavedView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     SectionHeader(
-                        title: "Saved Research",
-                        subtitle: "Bookmarks, notes, collections, history, and offline reading.",
+                        title: L("Saved Research"),
+                        subtitle: L("Saved excerpts and original links."),
                         systemImage: "bookmark"
                     )
 
                     Picker("Collection", selection: $selectedCollection) {
                         ForEach(collections, id: \.self) { collection in
-                            Text(collection).tag(collection)
+                            Text(L(collection)).tag(collection)
                         }
                     }
-                    .pickerStyle(.segmented)
+                    .pickerStyle(.menu)
 
                     if filteredSnapshots.isEmpty {
                         EmptyStateView(
-                            title: "Nothing saved here",
-                            message: "Save source-backed stories to build a research queue.",
+                            title: L("Nothing saved here"),
+                            message: L("Save source-backed stories to build a research queue."),
                             systemImage: "tray"
                         )
                     } else {
@@ -53,7 +53,7 @@ struct SavedView: View {
                 .padding(16)
             }
             .background(CoinBriefTheme.background)
-            .navigationTitle("Saved")
+            .navigationTitle(L("Saved"))
         }
     }
 }
@@ -107,7 +107,7 @@ private struct SavedStoryRow: View {
                 if snapshot.isAvailableOffline {
                     Image(systemName: "arrow.down.circle.fill")
                         .foregroundStyle(CoinBriefTheme.mint)
-                        .accessibilityLabel("Available offline")
+                        .accessibilityLabel(L("Available offline"))
                 }
             }
 
@@ -125,22 +125,23 @@ private struct SavedStoryRow: View {
 
             HStack {
                 ForEach(snapshot.tags, id: \.self) { tag in
-                    Text(tag)
+                    Text(L(tag))
                         .font(.caption.weight(.semibold))
                         .padding(.horizontal, 8)
                         .padding(.vertical, 5)
                         .background(CoinBriefTheme.violet.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
                 }
                 Spacer()
+                ReadButton(title: snapshot.headline, summary: snapshot.summary)
                 if let sourceURL = snapshot.sourceURL {
                     Link(destination: sourceURL) {
                         Image(systemName: "safari")
-                            .accessibilityLabel("Open original source")
+                            .accessibilityLabel(L("Open original source"))
                     }
                 }
-                ShareLink(item: "CoinBrief AI saved summary: \(snapshot.headline)\n\(snapshot.summary)\nSource: \(snapshot.sourceDomain)") {
+                ShareLink(item: snapshot.headline + "\n" + snapshot.summary + "\n" + snapshot.sourceDomain) {
                     Image(systemName: "square.and.arrow.up")
-                        .accessibilityLabel("Export saved summary")
+                        .accessibilityLabel(L("Export saved summary"))
                 }
             }
         }

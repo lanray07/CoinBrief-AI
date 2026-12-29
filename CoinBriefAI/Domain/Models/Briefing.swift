@@ -9,9 +9,9 @@ enum BriefingEdition: String, Codable, CaseIterable, Identifiable, Hashable, Sen
 
     var label: String {
         switch self {
-        case .morning: "Morning"
-        case .evening: "Evening"
-        case .breaking: "Breaking"
+        case .morning: L("Morning")
+        case .evening: L("Evening")
+        case .breaking: L("Breaking")
         }
     }
 }

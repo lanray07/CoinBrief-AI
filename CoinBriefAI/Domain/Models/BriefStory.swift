@@ -9,17 +9,21 @@ enum StoryCategory: String, Codable, CaseIterable, Identifiable, Hashable, Senda
     case adoption
     case macro
 
+    var storageLabel: String {
+        self == .defi ? "DeFi" : rawValue.capitalized
+    }
+
     var id: String { rawValue }
 
     var label: String {
         switch self {
-        case .market: "Market"
-        case .regulation: "Regulation"
-        case .security: "Security"
+        case .market: L("Market")
+        case .regulation: L("Regulation")
+        case .security: L("Security")
         case .defi: "DeFi"
-        case .infrastructure: "Infrastructure"
-        case .adoption: "Adoption"
-        case .macro: "Macro"
+        case .infrastructure: L("Infrastructure")
+        case .adoption: L("Adoption")
+        case .macro: L("Macro")
         }
     }
 
@@ -46,10 +50,10 @@ enum ImportanceLevel: String, Codable, CaseIterable, Identifiable, Hashable, Sen
 
     var label: String {
         switch self {
-        case .routine: "Routine"
-        case .notable: "Notable"
-        case .high: "High"
-        case .critical: "Critical"
+        case .routine: L("Routine")
+        case .notable: L("Notable")
+        case .high: L("High")
+        case .critical: L("Critical")
         }
     }
 }
@@ -65,11 +69,11 @@ enum StorySentiment: String, Codable, CaseIterable, Identifiable, Hashable, Send
 
     var label: String {
         switch self {
-        case .constructive: "Constructive"
-        case .neutral: "Neutral"
-        case .mixed: "Mixed"
-        case .cautious: "Cautious"
-        case .risk: "Risk"
+        case .constructive: L("Constructive")
+        case .neutral: L("Neutral")
+        case .mixed: L("Mixed")
+        case .cautious: L("Cautious")
+        case .risk: L("Risk")
         }
     }
 }
@@ -84,10 +88,10 @@ enum VerificationStatus: String, Codable, CaseIterable, Identifiable, Hashable, 
 
     var label: String {
         switch self {
-        case .sourceBacked: "Source-backed"
-        case .developing: "Developing"
-        case .conflicting: "Conflicting"
-        case .corrected: "Corrected"
+        case .sourceBacked: L("Source-backed")
+        case .developing: L("Developing")
+        case .conflicting: L("Conflicting")
+        case .corrected: L("Corrected")
         }
     }
 
@@ -110,10 +114,10 @@ enum SourceLicense: String, Codable, Hashable, Sendable {
 
     var label: String {
         switch self {
-        case .licensed: "Licensed source"
-        case .official: "Official source"
-        case .publicRecord: "Public record"
-        case .syndicated: "Syndicated feed"
+        case .licensed: L("Licensed source")
+        case .official: L("Official source")
+        case .publicRecord: L("Public record")
+        case .syndicated: L("Syndicated feed")
         case .demo: "Demo source"
         }
     }

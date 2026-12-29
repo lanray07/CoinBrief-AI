@@ -22,9 +22,9 @@ final class PaywallViewModel: ObservableObject {
         do {
             products = try await subscriptionService.products()
             entitlement = await subscriptionService.currentEntitlement()
-            statusMessage = products.isEmpty ? "Subscriptions are temporarily unavailable." : nil
+            statusMessage = products.isEmpty ? L("Subscriptions are temporarily unavailable.") : nil
         } catch {
-            statusMessage = "Products are unavailable. StoreKit must be configured in App Store Connect."
+            statusMessage = L("Subscriptions are temporarily unavailable.")
         }
     }
 
@@ -35,13 +35,13 @@ final class PaywallViewModel: ObservableObject {
 
         do {
             entitlement = try await subscriptionService.purchase(productID: productID)
-            statusMessage = entitlement.isActive ? "Pro is active." : "Purchase is still being processed."
+            statusMessage = entitlement.isActive ? L("Pro is active.") : L("Purchase is still being processed.")
         } catch SubscriptionError.purchaseCancelled {
-            statusMessage = "Purchase cancelled."
+            statusMessage = L("Purchase cancelled.")
         } catch SubscriptionError.purchasePending {
-            statusMessage = "Purchase is pending approval."
+            statusMessage = L("Purchase is pending approval.")
         } catch {
-            statusMessage = "Purchase could not be completed."
+            statusMessage = L("Purchase could not be completed.")
         }
     }
 
@@ -52,9 +52,9 @@ final class PaywallViewModel: ObservableObject {
 
         do {
             entitlement = try await subscriptionService.restorePurchases()
-            statusMessage = entitlement.isActive ? "Purchases restored." : "No active Pro subscription found."
+            statusMessage = entitlement.isActive ? L("Purchases restored.") : L("No active Pro subscription found.")
         } catch {
-            statusMessage = "Restore failed."
+            statusMessage = L("Restore failed.")
         }
     }
 }
@@ -69,7 +69,7 @@ struct PaywallView: View {
                 VStack(alignment: .leading, spacing: 10) {
                     Text("CoinBrief AI Pro")
                         .font(.largeTitle.weight(.bold))
-                    Text("More source-backed research depth without ads, fake timers, or preselected purchases.")
+                    Text(L("More source-backed research depth without ads, fake timers, or preselected purchases."))
                         .font(.headline)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -113,7 +113,7 @@ struct PaywallView: View {
                     Button {
                         Task { await viewModel.restore() }
                     } label: {
-                        Label("Restore Purchases", systemImage: "arrow.clockwise")
+                        Label(L("Restore Purchases"), systemImage: "arrow.clockwise")
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.bordered)
@@ -126,14 +126,14 @@ struct PaywallView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
-                Text("Payment is charged to your Apple account. Subscriptions renew automatically unless cancelled at least 24 hours before renewal. Manage or cancel in Apple account settings.")
+                Text(L("Payment is charged to your Apple account. Subscriptions renew automatically unless cancelled at least 24 hours before renewal. Manage or cancel in Apple account settings."))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
 
                 HStack(spacing: 16) {
-                    Link("Privacy Policy", destination: URL(string: "https://github.com/lanray07/CoinBrief-AI/blob/main/PRIVACY.md")!)
-                    Link("Terms of Use", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
+                    Link(L("Privacy Policy"), destination: URL(string: "https://github.com/lanray07/CoinBrief-AI/blob/main/PRIVACY.md")!)
+                    Link(L("Terms of Use"), destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
                 }
                 .font(.footnote.weight(.semibold))
             }

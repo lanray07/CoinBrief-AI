@@ -22,7 +22,7 @@ actor LocalNotificationScheduler: NotificationScheduling {
 
         let content = UNMutableNotificationContent()
         content.title = "CoinBrief AI"
-        content.body = "\(rule.reason.label): source-backed crypto context is ready."
+        content.body = rule.reason.label + " · " + L("Open your briefing to check for updates.")
         content.sound = .default
         content.userInfo = [
             "reason": rule.reason.rawValue,

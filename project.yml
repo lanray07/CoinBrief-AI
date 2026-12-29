@@ -35,6 +35,8 @@ targets:
     platform: iOS
     sources:
       - CoinBriefAITests
+      - path: CoinBriefAI/Resources/CoinBriefAI.storekit
+        buildPhase: resources
     dependencies:
       - target: CoinBriefAI
   CoinBriefAIUITests:

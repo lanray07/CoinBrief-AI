@@ -44,7 +44,7 @@ final class BriefingViewModel: ObservableObject {
             preferences.summaryMode = selectedMode
             state = .loaded(try await newsService.fetchBriefing(preferences: preferences, edition: edition))
         } catch {
-            state = .failed("Briefing could not be refreshed. Check your connection or try again in a moment.")
+            state = .failed(L("Briefing could not be refreshed. Check your connection or try again in a moment."))
         }
     }
 }
@@ -70,7 +70,7 @@ struct BriefingView: View {
                 .padding(.vertical, 18)
             }
             .background(CoinBriefTheme.background)
-            .navigationTitle("Briefing")
+            .navigationTitle(L("Briefing"))
             .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(for: BriefStory.self) { story in
                 StoryDetailView(story: story)
@@ -100,7 +100,7 @@ struct BriefingView: View {
         case .idle, .loading:
             LoadingSkeletonView()
         case .failed(let message):
-            EmptyStateView(title: "Briefing unavailable", message: message, systemImage: "wifi.exclamationmark")
+            EmptyStateView(title: L("Briefing unavailable"), message: message, systemImage: "wifi.exclamationmark")
         case .loaded(let briefing):
             BriefingContentView(briefing: briefing)
         }
@@ -117,7 +117,7 @@ private struct BriefingHeaderView: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Your 5-Minute Brief")
+                    Text(L("Your 5-Minute Brief"))
                         .font(.largeTitle.weight(.bold))
                         .fixedSize(horizontal: false, vertical: true)
                     Text(Date.now.formatted(date: .abbreviated, time: .shortened))
@@ -134,22 +134,22 @@ private struct BriefingHeaderView: View {
                 }
                 .buttonStyle(.bordered)
                 .clipShape(RoundedRectangle(cornerRadius: 8))
-                .accessibilityLabel("Refresh briefing")
+                .accessibilityLabel(L("Refresh briefing"))
             }
 
-            Picker("Edition", selection: $edition) {
+            Picker(L("Edition"), selection: $edition) {
                 ForEach(BriefingEdition.allCases) { edition in
                     Text(edition.label).tag(edition)
                 }
             }
-            .pickerStyle(.segmented)
+            .pickerStyle(.menu)
 
-            Picker("Summary mode", selection: $selectedMode) {
+            Picker(L("Summary mode"), selection: $selectedMode) {
                 ForEach(availableModes) { mode in
                     Text(mode.label).tag(mode)
                 }
             }
-            .pickerStyle(.segmented)
+            .pickerStyle(.menu)
         }
     }
 }
@@ -167,7 +167,7 @@ private struct BriefingContentView: View {
 
                     Spacer()
 
-                    Text("\(briefing.readTimeMinutes) min read")
+                    Text(briefing.readTimeMinutes.formatted() + " " + L("min")).accessibilityIdentifier("briefDuration")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
                 }
@@ -194,7 +194,7 @@ private struct BriefingContentView: View {
                 }
             }
 
-            Text("Informational research only. CoinBrief AI does not provide financial advice, trading signals, price targets, brokerage, custody, or exchange services.")
+            Text(L("Informational research only. CoinBrief AI does not provide financial advice, trading signals, price targets, brokerage, custody, or exchange services."))
                 .font(.footnote)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)

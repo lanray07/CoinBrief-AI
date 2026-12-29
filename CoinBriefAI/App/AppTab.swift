@@ -11,11 +11,11 @@ enum AppTab: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .briefing: "Briefing"
-        case .discover: "Discover"
-        case .sources: "Sources"
-        case .saved: "Saved"
-        case .profile: "Profile"
+        case .briefing: L("Briefing")
+        case .discover: L("Discover")
+        case .sources: L("Sources")
+        case .saved: L("Saved")
+        case .profile: L("Profile")
         }
     }
 

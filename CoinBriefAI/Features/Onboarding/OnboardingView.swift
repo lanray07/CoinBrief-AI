@@ -7,42 +7,43 @@ struct OnboardingView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
+                    LanguageMenu()
                     VStack(alignment: .leading, spacing: 8) {
                         Text("CoinBrief AI")
                             .font(.largeTitle.weight(.bold))
-                        Text("Source-backed crypto news for calm daily research.")
+                        Text(L("Source-backed crypto news for calm daily research."))
                             .font(.headline)
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
 
                     OnboardingPrinciple(
-                        title: "Live, chosen sources",
-                        detail: "Start with official protocol and public-record feeds, then manage the library yourself.",
+                        title: L("Live, chosen sources"),
+                        detail: L("Start with official protocol and public-record feeds, then manage the library yourself."),
                         systemImage: "dot.radiowaves.left.and.right"
                     )
                     OnboardingPrinciple(
-                        title: "Evidence stays attached",
-                        detail: "Every brief keeps the publisher, publication time, original link, and source classification.",
+                        title: L("Evidence stays attached"),
+                        detail: L("Every brief keeps the publisher, publication time, original link, and source classification."),
                         systemImage: "checkmark.seal"
                     )
                     OnboardingPrinciple(
-                        title: "Research, not signals",
-                        detail: "Automatic categories help organise reports without predicting prices or recommending trades.",
+                        title: L("Research, not signals"),
+                        detail: L("Automatic categories help organise reports without predicting prices or recommending trades."),
                         systemImage: "doc.text.magnifyingglass"
                     )
 
-                    Text("CoinBrief AI is informational only and does not provide financial advice, trading signals, price targets, brokerage, custody, exchange, lending, or staking services.")
+                    Text(L("CoinBrief AI is informational only and does not provide financial advice, trading signals, price targets, brokerage, custody, exchange, lending, or staking services."))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
 
-                    PrimaryActionButton(title: "Start Briefing", systemImage: "newspaper", action: onComplete)
+                    PrimaryActionButton(title: L("Start Briefing"), systemImage: "newspaper", action: onComplete)
                 }
                 .padding(16)
             }
             .background(CoinBriefTheme.background)
-            .navigationTitle("Setup")
+            .navigationTitle(L("Setup"))
             .navigationBarTitleDisplayMode(.inline)
         }
     }

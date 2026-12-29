@@ -22,26 +22,26 @@ struct StoryDetailView: View {
 
                     HStack(spacing: 10) {
                         Label(story.category.label, systemImage: story.category.systemImage)
-                        Label("\(story.readingMinutes) min", systemImage: "clock")
+                        Label(story.readingMinutes.formatted() + " " + L("min"), systemImage: "clock")
                     }
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 }
 
-                StoryDetailSection(title: "Brief", systemImage: "text.alignleft") {
+                StoryDetailSection(title: L("Brief"), systemImage: "text.alignleft") {
                     Text(story.summary)
                         .font(.body)
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
-                StoryDetailSection(title: "Understand", systemImage: "lightbulb") {
+                StoryDetailSection(title: L("Understand"), systemImage: "lightbulb") {
                     Text(story.context)
                         .font(.body)
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
                 if !story.updates.isEmpty {
-                    StoryDetailSection(title: "What changed?", systemImage: "arrow.triangle.2.circlepath") {
+                    StoryDetailSection(title: L("What changed?"), systemImage: "arrow.triangle.2.circlepath") {
                         VStack(alignment: .leading, spacing: 10) {
                             ForEach(story.updates) { update in
                                 VStack(alignment: .leading, spacing: 4) {
@@ -56,12 +56,12 @@ struct StoryDetailView: View {
                     }
                 }
 
-                StoryDetailSection(title: "Verify", systemImage: "checkmark.seal") {
+                StoryDetailSection(title: L("Verify"), systemImage: "checkmark.seal") {
                     VStack(alignment: .leading, spacing: 12) {
                         if story.sources.isEmpty {
                             EmptyStateView(
-                                title: "Sources required",
-                                message: "CoinBrief does not display a brief without a verifiable source link.",
+                                title: L("Sources required"),
+                                message: L("CoinBrief does not display a brief without a verifiable source link."),
                                 systemImage: "link.badge.plus"
                             )
                         } else {
@@ -72,39 +72,40 @@ struct StoryDetailView: View {
                     }
                 }
 
-                StoryDetailSection(title: "Research guardrail", systemImage: "shield") {
-                    Text("This story is for information and education only. It is not a recommendation to buy, sell, hold, or trade any asset.")
+                StoryDetailSection(title: L("Research guardrail"), systemImage: "shield") {
+                    Text(L("This story is for information and education only. It is not a recommendation to buy, sell, hold, or trade any asset."))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
-                StoryDetailSection(title: "Evidence record", systemImage: "doc.text.magnifyingglass") {
+                StoryDetailSection(title: L("Evidence record"), systemImage: "doc.text.magnifyingglass") {
                     VStack(alignment: .leading, spacing: 10) {
-                        EvidenceMetric(label: "Publisher", value: story.sources.first?.publisher ?? "Unavailable")
-                        EvidenceMetric(label: "Published", value: story.publishedAt.formatted(date: .abbreviated, time: .shortened))
-                        EvidenceMetric(label: "Classification", value: story.category.label)
-                        EvidenceMetric(label: "Verification", value: story.verificationStatus.label)
+                        EvidenceMetric(label: L("Publisher"), value: story.sources.first?.publisher ?? L("Unavailable"))
+                        EvidenceMetric(label: L("Published"), value: story.publishedAt.formatted(date: .abbreviated, time: .shortened))
+                        EvidenceMetric(label: L("Classification"), value: story.category.label)
+                        EvidenceMetric(label: L("Verification"), value: story.verificationStatus.label)
                     }
                 }
             }
             .padding(16)
         }
         .background(CoinBriefTheme.background)
-        .navigationTitle("Story")
+        .navigationTitle(L("Story"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
+                ReadButton(title: story.headline, summary: story.summary)
                 Button(action: toggleSaved) {
                     Image(systemName: isSaved ? "bookmark.fill" : "bookmark")
                 }
-                .accessibilityLabel(isSaved ? "Remove from saved research" : "Save for research")
+                .accessibilityLabel(isSaved ? L("Remove from saved research") : L("Save for research"))
 
                 if let url = story.primaryURL {
                     ShareLink(item: url) {
                         Image(systemName: "square.and.arrow.up")
                     }
-                    .accessibilityLabel("Share primary source")
+                    .accessibilityLabel(L("Share primary source"))
                 }
             }
         }
@@ -122,9 +123,9 @@ struct StoryDetailView: View {
                 storyID: story.id,
                 headline: story.headline,
                 summary: story.summary,
-                sourceDomain: story.sources.first?.domain ?? "Source",
+                sourceDomain: story.sources.first?.domain ?? L("Source"),
                 sourceURL: story.primaryURL?.absoluteString ?? "",
-                tags: [story.category.label],
+                tags: [story.category.storageLabel],
                 isAvailableOffline: true
             )
             modelContext.insert(record)
