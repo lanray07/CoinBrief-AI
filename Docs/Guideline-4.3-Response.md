@@ -1,6 +1,6 @@
 # Guideline 4.3 And 4.2.6 Response Draft
 
-Do not send this response until the new live-source build has completed TestFlight testing. Replace the beta-testing section with specific tester feedback before replying to App Review.
+Reference draft for build 202612291855. The version's review notes contain a shorter account. Verify ownership and asset statements before sending this longer draft separately.
 
 Hello App Review,
 
@@ -20,7 +20,7 @@ Many crypto apps focus on prices, portfolios, trading, or a publisher-controlled
 
 4. **Beta testing**
 
-[REPLACE BEFORE SENDING: The previously reviewed build received developer testing but no external beta testing. State the number and type of TestFlight testers for the new build, the test period, concrete feedback, and the exact production changes made from that feedback.]
+I did not conduct an external beta before the original submission, so I have no external tester feedback to cite. Following App Review's feedback, I inspected the original experience and replaced sample stories with live feeds and a source library. For the replacement revision, nine unit tests and one launch UI test passed on an iOS simulator. These included feed parsing, subscription copy and summary grounding checks. They do not establish sandbox purchase or physical device coverage.
 
 5. **Standalone product or suite**
 
