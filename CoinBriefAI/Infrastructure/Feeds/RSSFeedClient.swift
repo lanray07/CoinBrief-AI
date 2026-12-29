@@ -28,10 +28,10 @@ enum RSSFeedError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .invalidResponse: "The source did not return a valid response."
-        case .unsupportedDocument: "The URL is not a supported RSS or Atom feed."
-        case .noItems: "The feed does not contain any readable entries."
-        case .documentTooLarge: "The feed is too large to process safely."
+        case .invalidResponse: L("The source did not return a valid response.")
+        case .unsupportedDocument: L("The URL is not a supported RSS or Atom feed.")
+        case .noItems: L("The feed does not contain any readable entries.")
+        case .documentTooLarge: L("The feed is too large to process safely.")
         }
     }
 }

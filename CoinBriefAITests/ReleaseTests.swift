@@ -4,6 +4,23 @@ import StoreKitTest
 
 final class ReleaseTests: XCTestCase {
     @MainActor
+    func testIncompleteTransactionsNeverUnlockPro() async {
+        for (failure, message) in [(SubscriptionError.purchaseCancelled, "Purchase cancelled."),
+                                   (.purchasePending, "Purchase is pending approval."),
+                                   (.failedVerification, "Purchase could not be completed.")] {
+            let paywall = PaywallViewModel()
+            paywall.configure(subscriptionService: FailedStore(error: failure))
+            await paywall.purchase("com.coinbriefai.pro.monthly")
+            XCTAssertFalse(paywall.entitlement.isActive)
+            XCTAssertFalse(paywall.isWorking)
+            XCTAssertEqual(paywall.statusMessage, L(message))
+            await paywall.restore()
+            XCTAssertEqual(paywall.statusMessage, L("Restore failed."))
+            XCTAssertFalse(paywall.entitlement.isActive)
+        }
+    }
+
+    @MainActor
     func testShortcutRouting() async throws {
         let defaults = UserDefaults.standard
         let tab = defaults.string(forKey: "readerTab")
@@ -68,4 +85,12 @@ final class ReleaseTests: XCTestCase {
             XCTFail("Unexpected product accepted")
         } catch SubscriptionError.productUnavailable {}
     }
+}
+
+private struct FailedStore: SubscriptionServicing {
+    let error: SubscriptionError
+    func products() async throws -> [SubscriptionProduct] { [] }
+    func currentEntitlement() async -> SubscriptionEntitlement { .free }
+    func purchase(productID: String) async throws -> SubscriptionEntitlement { throw error }
+    func restorePurchases() async throws -> SubscriptionEntitlement { throw error }
 }

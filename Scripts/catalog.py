@@ -21,7 +21,7 @@ def fetch(lang):
     archive.unlink()
     return next(f for f in cache.glob("*en_"+lang+"*") if (f/"model/model.bin").exists())
 
-def generate(lang, folder):
+def generate(lang, folder, keys):
     import ctranslate2, sentencepiece
     model=ctranslate2.Translator(str(folder/"model"),compute_type="int8",intra_threads=3)
     if (folder/"sentencepiece.model").exists():
@@ -50,8 +50,11 @@ if __name__=="__main__":
         jobs={l:pool.submit(fetch,l) for l in languages}
         for lang,job in jobs.items():
             code=codes.get(lang,lang)
-            if set(data.get(code,{}))!=set(keys):
-                data[code]=generate(lang,job.result())
+            previous = data.get(code,{})
+            missing = [key for key in keys if key not in previous]
+            if missing:
+                previous.update(generate(lang,job.result(),missing))
+            data[code]={k:previous[k] for k in keys}
     for source in ["terms","source-copy"]:
         rows=[r.split("|") for r in Path(f"Scripts/{source}.tsv").read_text(encoding="utf8").splitlines()]
         for code,*values in rows:
