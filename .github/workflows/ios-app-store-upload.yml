@@ -3,6 +3,11 @@ name: iOS App Store Upload
 on:
   workflow_dispatch:
     inputs:
+      runner:
+        type: choice
+        description: macOS runner
+        options: [macos-26, macos-15-intel]
+        default: macos-26
       marketing_version:
         description: App Store version number
         required: true
@@ -18,7 +23,7 @@ concurrency:
 jobs:
   upload:
     name: Archive and upload
-    runs-on: macos-26
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 60
     env:
       APP_BUNDLE_ID: com.CoinBriefAI.app
@@ -36,11 +41,20 @@ jobs:
         run: |
           set -euo pipefail
           sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+          if [[ "$(xcrun --sdk iphoneos --show-sdk-version | cut -d. -f1)" -lt 26 ]]; then
+            candidate=$(find /Applications -maxdepth 1 -name 'Xcode_26*.app' | sort -V | tail -1)
+            test -n "$candidate"
+            sudo xcode-select -s "$candidate/Contents/Developer"
+          fi
           xcodebuild -version
           xcrun --sdk iphoneos --show-sdk-version
 
       - name: Install XcodeGen
-        run: brew install xcodegen
+        run: |
+          curl -fsSL https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip -o "$RUNNER_TEMP/xcodegen.zip"
+          echo "85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP/gen"
+          dirname "$(find "$RUNNER_TEMP/gen" -type f -name xcodegen -print -quit)" >> "$GITHUB_PATH"
 
       - name: Verify required App Store Connect secrets
         run: |
