@@ -1,8 +1,34 @@
 import XCTest
+import AVFoundation
 import StoreKitTest
 @testable import CoinBriefAI
 
 final class ReleaseTests: XCTestCase {
+    @MainActor
+    func testSpeechAudio() async throws {
+        let utterance = try XCTUnwrap(ArticleReader.utterance("Welcome to the morning briefing.", language: "en"))
+        let synth = AVSpeechSynthesizer()
+        let audio = expectation(description: "Speech engine produces non-silent samples")
+        audio.assertForOverFulfill = false
+        synth.write(utterance, toBufferCallback: Self.audioCheck(audio))
+        await fulfillment(of: [audio], timeout: 30)
+        synth.stopSpeaking(at: .immediate)
+    }
+
+    private nonisolated static func audioCheck(_ expectation: XCTestExpectation) -> @Sendable (AVAudioBuffer) -> Void {
+        { buffer in
+            guard let pcm = buffer as? AVAudioPCMBuffer, pcm.frameLength > 0 else { return }
+            let count = Int(pcm.frameLength)
+            if let channel = pcm.floatChannelData?[0],
+               UnsafeBufferPointer(start: channel, count: count).contains(where: { abs($0) > 0.001 }) {
+                expectation.fulfill()
+            } else if let channel = pcm.int16ChannelData?[0],
+                      UnsafeBufferPointer(start: channel, count: count).contains(where: { $0.magnitude > 32 }) {
+                expectation.fulfill()
+            }
+        }
+    }
+
     @MainActor
     func testIncompleteTransactionsNeverUnlockPro() async {
         for (failure, message) in [(SubscriptionError.purchaseCancelled, "Purchase cancelled."),

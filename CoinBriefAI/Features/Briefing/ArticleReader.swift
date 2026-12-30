@@ -13,13 +13,19 @@ final class ArticleReader: ObservableObject {
         return NLLanguageRecognizer.dominantLanguage(for: text)?.rawValue ?? LocalCopy.current
     }
 
-    func start(_ text: String, id: UUID, language: String) -> Bool {
-        stop()
+    static func utterance(_ text: String, language: String) -> AVSpeechUtterance? {
+        guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
         let code = Self.language(for: text, override: language)
         let tag = ["zh-Hant":"zh-TW", "zh-Hans":"zh-CN"][code] ?? code
-        guard !text.isEmpty, let voice = AVSpeechSynthesisVoice(language: tag) else { return false }
+        guard let voice = AVSpeechSynthesisVoice(language: tag) else { return nil }
         let speech = AVSpeechUtterance(string: text)
         speech.voice = voice
+        return speech
+    }
+
+    func start(_ text: String, id: UUID, language: String) -> Bool {
+        stop()
+        guard let speech = Self.utterance(text, language: language) else { return false }
         active = id
         synthesizer.speak(speech)
         completion = Task { [weak self] in
