@@ -14,5 +14,5 @@ To render locally on Windows with Edge and Python Playwright installed, use `pyt
 
 Draft inputs: Argos/CTranslate2 via Scripts/expand.py, IndicTrans2 via Scripts/indic.py with the local model in the indic subfolder and indic-nlp-library, and Croatian in Scripts/hr.json. Both scripts take a model directory; expand.py additionally takes language codes. Scripts/merge_drafts.py takes the same directory and applies Scripts/navigation.tsv and copy corrections. Do not regenerate over reviewed translations. Use the committed JSON for normal builds.
 
-Before release, have fluent speakers review translations, especially purchase, privacy, legal and voice copy. Check regional metadata separately; Docs/LocalizedListings.tsv is not a complete set of store listings. Do not use new screenshots with an earlier binary lacking the matching interface.
+Before release, have fluent speakers review translations, especially purchase, privacy, legal and voice copy. Check Docs/LocalizedListings.tsv and Docs/WhatsNew-1.1.tsv using `python Scripts/check_gallery.py --listings-only`. Do not use new screenshots with an earlier binary lacking the matching interface. Keep the EULA and support links with each published description.
 
