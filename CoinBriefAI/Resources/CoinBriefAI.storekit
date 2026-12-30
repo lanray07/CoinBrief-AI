@@ -40,7 +40,7 @@
           "recurringSubscriptionPeriod" : "P1M",
           "referenceName" : "CoinBrief AI Pro Monthly",
           "subscriptionGroupID" : "8A4F55E3-1CE6-49B4-9BC7-B223012D6E3E",
-          "type" : "Auto-Renewable Subscription"
+          "type" : "RecurringSubscription"
         },
         {
           "adHocOffers" : [],
@@ -61,7 +61,7 @@
           "recurringSubscriptionPeriod" : "P1Y",
           "referenceName" : "CoinBrief AI Pro Annual",
           "subscriptionGroupID" : "8A4F55E3-1CE6-49B4-9BC7-B223012D6E3E",
-          "type" : "Auto-Renewable Subscription"
+          "type" : "RecurringSubscription"
         }
       ]
     }
