@@ -23,7 +23,8 @@ final class CoinBriefAIUITests: XCTestCase {
         let app = XCUIApplication()
         for code in catalog.keys.sorted() {
             let strings = try XCTUnwrap(catalog[code])
-            app.launchArguments = ["-hasCompletedOnboarding", "YES", "-interfaceLanguage", code]
+            app.launchArguments = ["-hasCompletedOnboarding", "YES", "-interfaceLanguage", code,
+                                   "-AppleLanguages", "(\(code))", "-AppleLocale", code]
             app.launch()
             let tab = app.buttons[try XCTUnwrap(strings["Sources"])].firstMatch
             XCTAssertTrue(tab.waitForExistence(timeout: 25), code)
@@ -32,10 +33,28 @@ final class CoinBriefAIUITests: XCTestCase {
             XCTAssertTrue(heading.waitForExistence(timeout: 15), code)
             XCTAssertTrue(app.staticTexts["Ethereum Foundation"].firstMatch.waitForExistence(timeout: 10), code)
             XCTAssertTrue(app.frame.contains(heading.frame), code)
-            let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-            attachment.name = code + "-Sources"
-            attachment.lifetime = .keepAlways
-            add(attachment)
+            func capture(_ screen: String) {
+                let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+                attachment.name = code + "-" + screen
+                attachment.lifetime = .keepAlways
+                add(attachment)
+            }
+            capture("Sources")
+            let profile = app.buttons[try XCTUnwrap(strings["Profile"])].firstMatch
+            XCTAssertTrue(profile.waitForExistence(timeout: 10), code)
+            profile.tap()
+            let voice = app.staticTexts[try XCTUnwrap(strings["Reading voice"])].firstMatch
+            XCTAssertTrue(voice.waitForExistence(timeout: 10), code)
+            XCTAssertTrue(app.frame.contains(voice.frame), code)
+            capture("Profile")
+            let trust = app.buttons["trustCentreLink"].firstMatch
+            XCTAssertTrue(trust.waitForExistence(timeout: 10), code)
+            if !trust.isHittable { app.swipeUp() }
+            trust.tap()
+            let title = app.staticTexts[try XCTUnwrap(strings["Trust Centre"])].firstMatch
+            XCTAssertTrue(title.waitForExistence(timeout: 10), code)
+            XCTAssertTrue(app.frame.contains(title.frame), code)
+            capture("Trust")
             app.terminate()
         }
     }

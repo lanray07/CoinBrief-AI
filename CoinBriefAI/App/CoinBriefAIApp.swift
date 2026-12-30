@@ -14,7 +14,7 @@ struct CoinBriefAIApp: App {
                 .id(language)
                 .environmentObject(reader)
                 .environment(\.locale, LocalCopy.locale)
-                .environment(\.layoutDirection, LocalCopy.current == "ar" ? .rightToLeft : .leftToRight)
+                .environment(\.layoutDirection, LocalCopy.isRTL(LocalCopy.current) ? .rightToLeft : .leftToRight)
                 .onChange(of: phase) { _, phase in
                     if phase != .active { reader.stop() }
                 }

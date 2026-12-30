@@ -39,6 +39,7 @@ struct ProfileView: View {
                         SettingsLinkRow(title: "CoinBrief AI Pro", subtitle: L("Manage subscription and restore purchases."), systemImage: "sparkles", destination: PaywallView())
                         SettingsLinkRow(title: L("Source Library"), subtitle: L("Manage first-party, public-record, and custom feeds."), systemImage: "link", destination: SourcesView())
                         SettingsLinkRow(title: L("Trust Centre"), subtitle: L("Source policy, evidence labels, and automation limits."), systemImage: "checkmark.seal", destination: TrustCentreView())
+                            .accessibilityIdentifier("trustCentreLink")
                         SettingsLinkRow(title: L("Notifications"), subtitle: L("Quiet hours, reasons, and frequency caps."), systemImage: "bell", destination: NotificationSettingsView())
                         SettingsLinkRow(title: L("Legal and Safety"), subtitle: L("Research-only terms and disclaimer."), systemImage: "doc.text", destination: LegalDisclosureView())
                     }
@@ -136,7 +137,7 @@ private struct SettingsLinkRow<Destination: View>: View {
 
                 Spacer()
 
-                Image(systemName: "chevron.right")
+                Image(systemName: "chevron.forward")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.secondary)
             }

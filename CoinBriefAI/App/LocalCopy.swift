@@ -1,7 +1,7 @@
 import Foundation
 
 enum LocalCopy {
-    static let languages = ["en","fr","es","de","it","pt-BR","nl","pl","ar","hi","ja","ko","zh-Hans","zh-Hant","tr","id","sv"]
+    static let languages = table.keys.sorted()
     static let table: [String: [String: String]] = {
         guard let url = Bundle.main.url(forResource: "Translations", withExtension: "json"),
               let data = try? Data(contentsOf: url),
@@ -15,10 +15,17 @@ enum LocalCopy {
             let lang = Locale(identifier: code).language
             guard let base = lang.languageCode?.identifier else { continue }
             if base == "zh" { return lang.script?.identifier == "Hant" ? "zh-Hant" : "zh-Hans" }
-            if base == "pt" { return "pt-BR" }
+            if base == "pt" {
+                return lang.region?.identifier == "PT" && languages.contains("pt-PT") ? "pt-PT" : "pt-BR"
+            }
+            if base == "no", languages.contains("nb") { return "nb" }
             if languages.contains(base) { return base }
         }
         return "en"
+    }
+
+    static func isRTL(_ code: String) -> Bool {
+        Locale.Language(identifier: code).characterDirection == .rightToLeft
     }
 
     static var current: String {
