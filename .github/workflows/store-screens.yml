@@ -5,13 +5,14 @@ permissions:
 jobs:
   capture:
     runs-on: macos-15-intel
-    timeout-minutes: 45
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
         device: [iPhone, iPad]
     steps:
       - uses: actions/checkout@v4
+      - run: python3 Scripts/validate_locales.py
       - name: Generate project
         run: |
           curl -fsSL https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip -o "$RUNNER_TEMP/xcodegen.zip"
@@ -29,3 +30,15 @@ jobs:
         with:
           name: store-${{ matrix.device }}
           path: captures
+      - name: Render and verify localised store gallery
+        run: |
+          python3 -m venv "$RUNNER_TEMP/gallery"
+          source "$RUNNER_TEMP/gallery/bin/activate"
+          pip install playwright==1.56.0
+          python -m playwright install chromium
+          python Scripts/gallery.py captures gallery ${{ matrix.device }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gallery-${{ matrix.device }}
+          path: gallery
+          if-no-files-found: error

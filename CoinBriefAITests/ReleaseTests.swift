@@ -65,12 +65,17 @@ final class ReleaseTests: XCTestCase {
     func testLanguageSelectionAndCoverage() {
         XCTAssertEqual(LocalCopy.resolve(["zh-TW"]), "zh-Hant")
         XCTAssertEqual(LocalCopy.resolve(["zh-CN"]), "zh-Hans")
-        XCTAssertEqual(LocalCopy.resolve(["pt-PT"]), "pt-BR")
-        XCTAssertEqual(LocalCopy.resolve(["fi", "ar-EG"]), "ar")
-        XCTAssertEqual(LocalCopy.resolve(["fi"]), "en")
+        XCTAssertEqual(LocalCopy.resolve(["pt-PT"]), "pt-PT")
+        XCTAssertEqual(LocalCopy.resolve(["pt-BR"]), "pt-BR")
+        XCTAssertEqual(LocalCopy.resolve(["no-NO"]), "nb")
+        XCTAssertEqual(LocalCopy.resolve(["fi", "ar-EG"]), "fi")
+        XCTAssertEqual(LocalCopy.resolve(["is-IS"]), "en")
+        XCTAssertEqual(Set(LocalCopy.languages.filter(LocalCopy.isRTL)), ["ar","he","ur"])
+        XCTAssertEqual(LocalCopy.languages.count, 45)
         let keys = Set(LocalCopy.table["en", default: [:]].keys)
         XCTAssertGreaterThan(keys.count, 200)
         for code in LocalCopy.languages {
+            XCTAssertEqual(LocalCopy.resolve([code]), code)
             let translations = LocalCopy.table[code, default: [:]]
             XCTAssertEqual(Set(translations.keys), keys, code)
             XCTAssertFalse(translations.values.contains(where: { $0.isEmpty }), code)

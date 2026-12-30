@@ -14,6 +14,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - run: python3 Scripts/validate_locales.py
 
       - name: Select Xcode
         run: |
