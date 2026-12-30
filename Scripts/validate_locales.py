@@ -1,9 +1,13 @@
 """Check catalogue completeness independently of the translation toolchain."""
 import json, plistlib, re, unicodedata
+import store_terms
 from pathlib import Path
 
 resources = Path("CoinBriefAI/Resources")
 catalog = json.loads((resources/"Translations.json").read_text(encoding="utf8"))
+expected={code:dict(table) for code,table in catalog.items()}
+store_terms.apply(expected)
+assert expected == catalog, "Apply Scripts/store_terms.py to restore reviewed store vocabulary"
 bundle = plistlib.loads((resources/"Info.plist").read_bytes())["CFBundleLocalizations"]
 rows = [line.split("|") for line in Path("Scripts/gallery.tsv").read_text(encoding="utf8").splitlines()]
 def language(code):

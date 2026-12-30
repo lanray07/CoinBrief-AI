@@ -62,6 +62,8 @@ if __name__=="__main__":
     data["tr"].update(dict(Official="Resmî",Risk="Risk",Website="Web sitesi",Classification="Sınıflandırma",Developing="Gelişiyor",Exchange="Borsa",High="Yüksek",Market="Piyasa",Reports="Raporlar",Standard="Standart",Trust="Güven"))
     data["ko"].update(dict(Edition="발행판",Figure="인물"))
     data["zh-Hant"].update({"Briefing unavailable":"無法載入簡報","Cautious":"謹慎","Live, chosen sources":"自選即時來源"})
+    import store_terms
+    store_terms.apply(data)
     for code,entries in data.items():
         entries["min"]="min" if code=="sv" else entries["min"]
         for key,value in entries.items():

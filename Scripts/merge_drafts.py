@@ -1,5 +1,6 @@
 """Merge offline draft files into the localisation QA branch, not a signed build."""
 import json, re, sys, plistlib
+import store_terms
 from pathlib import Path
 
 root=Path(sys.argv[1])
@@ -54,6 +55,7 @@ replace("Briefings are assembled",{
     "bn":"আপনার বাছাই করা ফিড থেকে সারাংশ তৈরি হয়। প্রতিটি খবরে প্রকাশক, প্রকাশের সময় ও মূল লিঙ্ক থাকে।",
     "ur":"خلاصے آپ کے منتخب کردہ ذرائع سے تیار ہوتے ہیں۔ ہر خبر کے ساتھ ناشر، اشاعت کا وقت اور اصل لنک موجود ہے۔"
 })
+store_terms.apply(data)
 assert all(set(t)==set(data["en"]) for t in data.values())
 out.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
 info=resources/"Info.plist"
